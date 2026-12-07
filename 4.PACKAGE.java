@@ -53,7 +53,5 @@ public class Main {
                new TransactionReport();
 
         report.generateReport(acc);
-        System.out.println("ANANYA");
-        System.out.println("1WA25CS033");
-    }
+            }
 }
