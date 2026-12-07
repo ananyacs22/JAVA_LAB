@@ -13,13 +13,26 @@ public class Account {
     public void deposit(double amount) {
         if (amount > 0) {
             balance = balance + amount;
-            System.out.println("Amount deposited: " + amount);
-        }
-        else {
-            System.out.println("Invalid deposit amount");
+            System.out.println("amount deposited:" + amount);
         }
     }
-  package reports;
+
+    public void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance = balance - amount;
+            System.out.println("amount withdrawn:" + amount);
+        }
+    }
+
+    public int getAccountNo() {
+        return accountNo;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}
+package reports;
 
 import transaction.Account;
 
@@ -27,13 +40,11 @@ public class TransactionReport {
 
     public void generateReport(Account acc) {
 
-        System.out.println("Transaction Report");
+        System.out.println("---TRANSACTION REPORT---");
 
-        System.out.println("Account Number: "
-                + acc.getAccountNo());
+        System.out.println("AccountNo:" + acc.getAccountNo());
 
-        System.out.println("Current Balance: "
-                + acc.getBalance());
+        System.out.println("Balance:" + acc.getBalance());
     }
 }
 import transaction.Account;
@@ -43,15 +54,17 @@ public class Main {
 
     public static void main(String[] args) {
 
-        Account acc = new Account(1887, 5000);
+        Account acc = new Account(101, 10000);
 
-        acc.deposit(2000);
+        acc.deposit(10000);
 
-        acc.withdraw(1500);
+        acc.withdraw(1000);
 
-        TransactionReport report =
-               new TransactionReport();
+        acc.deposit(100000);
+
+        TransactionReport report = new TransactionReport();
 
         report.generateReport(acc);
-            }
+    
+    }
 }
